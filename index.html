@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1110" />
+  <meta name="description" content="SLC Snake — a modern take on the classic arcade game." />
+  <title>SLC Snake — Classic, Reimagined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SLC Snake home"><span class="brand-mark">S</span><span>SLC<span class="brand-muted"> / ARCADE</span></span></a>
+      <div class="topbar-right"><span class="live-dot"></span><span class="eyebrow">CLASSIC MODE</span><span class="version">v1.0</span></div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow accent">A LITTLE NOSTALGIA. A LOT OF FOCUS.</div>
+      <h1>Stay sharp.<br><span>Keep moving.</span></h1>
+      <p class="intro-copy">A modern take on the classic Snake game. Collect, grow, and don't get in your own way.</p>
+    </section>
+
+    <section class="game-layout" aria-label="Snake game">
+      <div class="game-column">
+        <div class="game-frame">
+          <div class="game-topline"><span><span class="live-dot"></span> PLAYFIELD</span><span id="game-status">READY WHEN YOU ARE</span></div>
+          <div class="canvas-wrap">
+            <canvas id="game" width="600" height="600" aria-label="Snake game board"></canvas>
+            <div class="overlay" id="overlay">
+              <div class="overlay-card">
+                <div class="overlay-icon" id="overlay-icon">↗</div>
+                <div class="eyebrow accent" id="overlay-kicker">SLC ARCADE / 001</div>
+                <h2 id="overlay-title">Ready to play?</h2>
+                <p id="overlay-copy">Collect the glowing dots. Avoid the walls and your own tail.</p>
+                <button class="primary-button" id="start-button">Start game <span>↗</span></button>
+                <div class="key-hint">PRESS <kbd>SPACE</kbd> TO START</div>
+              </div>
+            </div>
+          </div>
+          <div class="game-footer"><span><span class="key-dot"></span> FOOD = +10 PTS</span><span>DON'T HIT YOURSELF</span></div>
+        </div>
+        <div class="mobile-controls" aria-label="Touch controls">
+          <button data-dir="up" aria-label="Move up">↑</button>
+          <div><button data-dir="left" aria-label="Move left">←</button><button data-dir="down" aria-label="Move down">↓</button><button data-dir="right" aria-label="Move right">→</button></div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="stat-card score-card"><div class="stat-label">CURRENT SCORE <span>● LIVE</span></div><div class="score-value" id="score">000</div><div class="score-bottom"><span>BEST RUN</span><strong id="best">000</strong></div></div>
+        <div class="panel-card"><div class="panel-heading">GAME SETTINGS <span>01 / 02</span></div><label class="setting-label" for="difficulty">DIFFICULTY</label><div class="difficulty-options" id="difficulty"><button class="difficulty active" data-level="easy">Easy</button><button class="difficulty" data-level="normal">Normal</button><button class="difficulty" data-level="hard">Hard</button></div><div class="setting-note" id="difficulty-note">A relaxed pace. Find your rhythm.</div></div>
+        <div class="panel-card controls-card"><div class="panel-heading">HOW TO PLAY <span>02 / 02</span></div><div class="control-row"><span>Move</span><div><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div></div><div class="control-row"><span>Pause / Resume</span><kbd>SPACE</kbd></div><div class="control-row"><span>Restart</span><kbd>R</kbd></div></div>
+        <button class="secondary-button" id="restart-button">↻ <span>Restart run</span></button>
+        <div class="side-footnote">BUILT FOR THE LOVE OF THE GAME.<br><span>SLC ARCADE — MANILA, PH</span></div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>© 2026 SLC ARCADE</span><span>ONE MORE ROUND?</span></footer>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
